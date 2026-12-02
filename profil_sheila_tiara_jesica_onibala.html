@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <!-- Meta viewport wajib agar tampilan responsif di berbagai ukuran layar -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — Sheila Tiara Jesica Onibala</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat font Google Inter & Plus Jakarta Sans untuk tipografi modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Konfigurasi kustomisasi Tailwind untuk font dan warna aksen elegan
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              500: '#7c3aed',
+              600: '#6d28d9',
+              700: '#5b21b6',
+              900: '#2e1065',
+            },
+            accent: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              500: '#db2777',
+              600: '#be185d',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-200 selection:text-brand-900">
+  <!-- Dekorasi latar belakang lembut -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-100/70 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-24 h-80 w-80 rounded-full bg-accent-100/60 blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-indigo-100/60 blur-3xl"></div>
+  </div>
+
+  <!-- Navigasi Atas Responsif -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#beranda" class="flex items-center gap-2.5 font-display text-base font-bold text-slate-900 sm:text-lg">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-sm font-bold text-white shadow-sm">
+          ST
+        </span>
+        <span class="truncate max-w-[200px] sm:max-w-none">Sheila Onibala</span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600">
+        <a href="#data-pribadi" class="rounded-xl px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700">Data Pribadi</a>
+        <a href="#pendidikan" class="rounded-xl px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700">Pendidikan</a>
+        <a href="#organisasi" class="rounded-xl px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700">Organisasi</a>
+        <a href="#hobi-minat" class="rounded-xl px-3 py-2 transition hover:bg-brand-50 hover:text-brand-700">Hobi &amp; Minat</a>
+        <a href="#kontak" class="ml-1 rounded-xl bg-brand-600 px-4 py-2 text-white shadow-sm transition hover:bg-brand-700">Kontak</a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        aria-label="Buka atau tutup menu navigasi"
+        class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2.5 text-slate-700 transition hover:bg-slate-100 md:hidden"
+      >
+        <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+      <div class="flex flex-col space-y-1 text-sm font-medium text-slate-700">
+        <a href="#data-pribadi" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-brand-50 hover:text-brand-700">Data Pribadi</a>
+        <a href="#pendidikan" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-brand-50 hover:text-brand-700">Riwayat Pendidikan</a>
+        <a href="#organisasi" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-brand-50 hover:text-brand-700">Organisasi &amp; Kepanitiaan</a>
+        <a href="#hobi-minat" class="mobile-nav-link rounded-xl px-3.5 py-2.5 hover:bg-brand-50 hover:text-brand-700">Hobi &amp; Minat</a>
+        <a href="#kontak" class="mobile-nav-link mt-1 rounded-xl bg-brand-600 px-3.5 py-2.5 text-center font-semibold text-white hover:bg-brand-700">Kontak &amp; Media Sosial</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 space-y-12 sm:space-y-16">
+    <!-- Bagian Hero / Pembuka Profil -->
+    <section class="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <!-- Kolom Foto Profil -->
+        <div class="flex flex-col items-center lg:col-span-4">
+          <div class="relative flex flex-col items-center">
+            <div class="h-52 w-52 overflow-hidden rounded-3xl border-4 border-white bg-slate-100 shadow-lg ring-1 ring-slate-200 sm:h-60 sm:w-60">
+              <img
+                id="profileAvatar"
+                src="IMG_20260809_174846_242.webp"
+                alt="Foto Sheila Tiara Jesica Onibala"
+                class="h-full w-full object-cover object-top"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/ede9fe/5b21b6?text=Sheila+Onibala';"
+              />
+            </div>
+            <span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              Mahasiswa • Virgo
+            </span>
+            <label
+              for="photoUploadInput"
+              class="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            >
+              <svg class="h-3.5 w-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Pilih Foto dari Perangkat
+            </label>
+            <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Kolom Ringkasan & Aksi Cepat -->
+        <div class="space-y-5 text-center lg:col-span-8 lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+            <span class="rounded-full bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-700">
+              Manajemen • FEB UNSRAT
+            </span>
+            <span class="rounded-full bg-slate-100 px-3.5 py-1 text-xs font-medium text-slate-600">
+              Manado, Sulawesi Utara
+            </span>
+          </div>
+
+          <div>
+            <h1 class="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+              Sheila Tiara Jesica Onibala
+            </h1>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base max-w-2xl mx-auto lg:mx-0">
+              Mahasiswi Program Studi Manajemen, Fakultas Ekonomi dan Bisnis, Universitas Sam Ratulangi. Aktif dalam pelayanan liturgi, organisasi kemahasiswaan, serta kegiatan kepemudaan dan pembinaan anak di Manado dengan ketertarikan pada kepemimpinan, musik, fotografi, dan membaca.
+            </p>
+          </div>
+
+          <!-- Ringkasan Sorotan Cepat -->
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-1">
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 text-left">
+              <p class="text-xs font-medium text-slate-500">Pendidikan Saat Ini</p>
+              <p class="mt-0.5 text-sm font-semibold text-slate-900">FEB UNSRAT (2025–Sekarang)</p>
+            </div>
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 text-left">
+              <p class="text-xs font-medium text-slate-500">Organisasi &amp; Pelayanan</p>
+              <p class="mt-0.5 text-sm font-semibold text-slate-900">6 Peran Aktif &amp; Kepanitiaan</p>
+            </div>
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 text-left">
+              <p class="text-xs font-medium text-slate-500">Domisili</p>
+              <p class="mt-0.5 text-sm font-semibold text-slate-900">Malalayang, Manado</p>
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi & Ringkasan -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
+            <a
+              href="#data-pribadi"
+              class="inline-flex items-center justify-center rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+            >
+              Lihat Data Pribadi
+            </a>
+            <a
+              href="#kontak"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              Informasi Kontak
+            </a>
+            <button
+              id="copySummaryBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-100"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Salin Ringkasan Profil
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Data Pribadi -->
+    <section id="data-pribadi" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Identitas Diri</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Data Pribadi</h2>
+        </div>
+        <p class="text-sm text-slate-500">Informasi biodata lengkap Sheila Tiara Jesica Onibala</p>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-7">
+        <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Nama Lengkap</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Sheila Tiara Jesica Onibala</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Tempat, Tanggal Lahir</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Manado, 13 September 2008</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Jenis Kelamin</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Perempuan</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Agama</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Katolik</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Status</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Mahasiswa</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Kewarganegaraan</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Indonesia</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Zodiak</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">Virgo</dd>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 sm:col-span-2">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Domisili</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900 sm:text-base">
+              Malalayang Satu Timur, Lingkungan VI, Kec. Malalayang, Sulawesi Utara
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Bagian Riwayat Pendidikan -->
+    <section id="pendidikan" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Jejak Akademik</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Riwayat Pendidikan</h2>
+        </div>
+        <p class="text-sm text-slate-500">Perjalanan pendidikan formal dari sekolah dasar hingga perguruan tinggi</p>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-7">
+        <div class="relative space-y-6 before:absolute before:left-4 before:top-2 before:h-[calc(100%-16px)] before:w-0.5 before:bg-brand-100 sm:before:left-5">
+          <!-- Item 1: Perguruan Tinggi -->
+          <article class="relative pl-11 sm:pl-14">
+            <span class="absolute left-2 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 ring-4 ring-brand-100 sm:left-3 sm:h-5 sm:w-5">
+              <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+            </span>
+            <div class="rounded-2xl border border-brand-100 bg-brand-50/40 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-brand-600 px-3 py-0.5 text-xs font-semibold text-white">
+                  2025–Sekarang
+                </span>
+                <span class="text-xs font-semibold text-brand-700">Perguruan Tinggi</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-slate-900 sm:text-lg">
+                Universitas Sam Ratulangi
+              </h3>
+              <p class="mt-0.5 text-sm font-medium text-slate-700">
+                Program Studi Manajemen, Fakultas Ekonomi dan Bisnis
+              </p>
+            </div>
+          </article>
+
+          <!-- Item 2: SMK -->
+          <article class="relative pl-11 sm:pl-14">
+            <span class="absolute left-2.5 top-2 h-3 w-3 rounded-full border-2 border-brand-600 bg-white sm:left-3.5 sm:h-3.5 sm:w-3.5"></span>
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-slate-200/80 px-3 py-0.5 text-xs font-semibold text-slate-700">
+                  2022–2025
+                </span>
+                <span class="text-xs font-medium text-slate-500">Sekolah Menengah Kejuruan (SMK)</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-slate-900 sm:text-lg">
+                SMK Negeri 1 Manado
+              </h3>
+            </div>
+          </article>
+
+          <!-- Item 3: SMP -->
+          <article class="relative pl-11 sm:pl-14">
+            <span class="absolute left-2.5 top-2 h-3 w-3 rounded-full border-2 border-brand-600 bg-white sm:left-3.5 sm:h-3.5 sm:w-3.5"></span>
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-slate-200/80 px-3 py-0.5 text-xs font-semibold text-slate-700">
+                  2019–2022
+                </span>
+                <span class="text-xs font-medium text-slate-500">Sekolah Menengah Pertama (SMP)</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-slate-900 sm:text-lg">
+                SMP Katolik St. Rafael Manado
+              </h3>
+            </div>
+          </article>
+
+          <!-- Item 4: SD -->
+          <article class="relative pl-11 sm:pl-14">
+            <span class="absolute left-2.5 top-2 h-3 w-3 rounded-full border-2 border-brand-600 bg-white sm:left-3.5 sm:h-3.5 sm:w-3.5"></span>
+            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-slate-200/80 px-3 py-0.5 text-xs font-semibold text-slate-700">
+                  2013–2019
+                </span>
+                <span class="text-xs font-medium text-slate-500">Sekolah Dasar (SD)</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-slate-900 sm:text-lg">
+                SD Katolik 13 St. Paulus Manado
+              </h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Organisasi & Kepanitiaan -->
+    <section id="organisasi" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Pengabdian &amp; Komunitas</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Organisasi &amp; Kepanitiaan</h2>
+        </div>
+
+        <!-- Filter Kategori Organisasi -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter organisasi dan kepanitiaan">
+          <button
+            type="button"
+            data-org-filter="all"
+            class="org-filter-btn rounded-xl bg-brand-600 px-3.5 py-1.5 text-xs font-semibold text-white transition"
+          >
+            Semua (6)
+          </button>
+          <button
+            type="button"
+            data-org-filter="kampus"
+            class="org-filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+          >
+            Kampus &amp; Kepanitiaan
+          </button>
+          <button
+            type="button"
+            data-org-filter="sekolah"
+            class="org-filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+          >
+            Organisasi Sekolah
+          </button>
+          <button
+            type="button"
+            data-org-filter="pelayanan"
+            class="org-filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+          >
+            Pelayanan &amp; Komunitas
+          </button>
+        </div>
+      </div>
+
+      <div id="orgGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <!-- Org 1 -->
+        <article data-category="kampus" class="org-card rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">2026</span>
+            <span class="text-xs font-medium text-slate-500">Kepanitiaan</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-slate-900 sm:text-lg">
+            Panitia Bina Iman XXXVIII Keluarga Mahasiswa Katolik
+          </h3>
+          <p class="mt-1 text-sm font-medium text-brand-700">Wakil Koordinator Sie. Usaha Dana</p>
+        </article>
+
+        <!-- Org 2 -->
+        <article data-category="kampus" class="org-card rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">2025–Sekarang</span>
+            <span class="text-xs font-medium text-slate-500">Organisasi Mahasiswa</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-slate-900 sm:text-lg">
+            Keluarga Mahasiswa Katolik
+          </h3>
+          <p class="mt-1 text-sm font-medium text-slate-600">Anggota Bidang Liturgi</p>
+        </article>
+
+        <!-- Org 3 -->
+        <article data-category="sekolah" class="org-card rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">2022–2025</span>
+            <span class="text-xs font-medium text-slate-500">Organisasi Sekolah</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-slate-900 sm:text-lg">
+            Tim Selebrasi SMK Negeri 1 Manado
+          </h3>
+          <p class="mt-1 text-sm font-medium text-slate-600">Anggota</p>
+        </article>
+
+        <!-- Org 4 -->
+        <article data-category="pelayanan" class="org-card rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-600">Pelayanan Liturgi</span>
+            <span class="text-xs font-medium text-slate-500">OMK Rayon</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-slate-900 sm:text-lg">
+            Orang Muda Katolik Rayon 1 Santo Yohanes Maria Vianney
+          </h3>
+          <p class="mt-1 text-sm font-medium text-slate-600">Anggota Liturgi</p>
+        </article>
+
+        <!-- Org 5 -->
+        <article data-category="pelayanan" class="org-card rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-600">Komunitas Paroki</span>
+            <span class="text-xs font-medium text-slate-500">OMK Paroki</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-slate-900 sm:text-lg">
+            Orang Muda Katolik Paroki Santa Theresia De Lisieux Malalayang
+          </h3>
+          <p class="mt-1 text-sm font-medium text-slate-600">Anggota</p>
+        </article>
+
+        <!-- Org 6 -->
+        <article data-category="pelayanan" class="org-card rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">2013–Sekarang</span>
+            <span class="text-xs font-medium text-slate-500">Pengembangan Anak</span>
+          </div>
+          <h3 class="mt-3 font-display text-base font-bold text-slate-900 sm:text-lg">
+            Pusat Pengembangan Anak IKHTUS ID 0257 GMIM Bait-El Bahu
+          </h3>
+          <p class="mt-1 text-sm font-medium text-slate-600">Anggota / Peserta Bina</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bagian Hobi & Minat -->
+    <section id="hobi-minat" class="scroll-mt-24 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Kegemaran &amp; Ketertarikan</span>
+        <h2 class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Hobi &amp; Minat</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200">
+          <span class="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-xl" aria-hidden="true">🎤</span>
+          <span class="text-sm font-semibold text-slate-800">Bernyanyi</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200">
+          <span class="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-xl" aria-hidden="true">📚</span>
+          <span class="text-sm font-semibold text-slate-800">Membaca</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200">
+          <span class="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-xl" aria-hidden="true">📷</span>
+          <span class="text-sm font-semibold text-slate-800">Fotografi</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200">
+          <span class="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-xl" aria-hidden="true">🎬</span>
+          <span class="text-sm font-semibold text-slate-800">Menonton</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200">
+          <span class="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-xl" aria-hidden="true">🎧</span>
+          <span class="text-sm font-semibold text-slate-800">Mendengarkan Musik</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200">
+          <span class="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-xl" aria-hidden="true">🌟</span>
+          <span class="text-sm font-semibold text-slate-800">Kepemimpinan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Kontak & Media Sosial (Siap Diisi oleh Pengguna) -->
+    <section id="kontak" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Terhubung</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Kontak &amp; Media Sosial</h2>
+        </div>
+        <button
+          id="toggleEditContactBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+        >
+          <svg class="h-4 w-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Lengkapi / Edit Kontak
+        </button>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-7">
+        <!-- Tampilan Kartu Kontak -->
+        <div id="contactDisplayGrid" class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">No. Telepon</p>
+            <p id="displayPhone" class="mt-1.5 text-sm font-medium italic text-slate-400">Belum diisi</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Email</p>
+            <p id="displayEmail" class="mt-1.5 text-sm font-medium italic text-slate-400 break-all">Belum diisi</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Instagram</p>
+            <p id="displayInstagram" class="mt-1.5 text-sm font-medium italic text-slate-400">Belum diisi</p>
+          </div>
+        </div>
+
+        <!-- Form Interaktif untuk Mengisi / Memperbarui Kontak -->
+        <form id="contactForm" class="hidden mt-6 border-t border-slate-100 pt-6 space-y-4">
+          <p class="text-xs text-slate-500">
+            Isi informasi kontak Anda di bawah ini. Data akan langsung diperbarui pada tampilan profil.
+          </p>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="inputPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">No. Telepon</label>
+              <input
+                id="inputPhone"
+                type="tel"
+                placeholder="Contoh: 0812-xxxx-xxxx"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+              />
+            </div>
+
+            <div>
+              <label for="inputEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
+              <input
+                id="inputEmail"
+                type="email"
+                placeholder="Contoh: nama@email.com"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+              />
+            </div>
+
+            <div>
+              <label for="inputInstagram" class="block text-xs font-semibold text-slate-700 mb-1.5">Instagram</label>
+              <input
+                id="inputInstagram"
+                type="text"
+                placeholder="Contoh: @username"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="submit"
+              class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
+            >
+              Simpan Kontak
+            </button>
+            <button
+              id="cancelEditContactBtn"
+              type="button"
+              class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+              Batal
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-14 border-t border-slate-200/80 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <p>&copy; <span id="currentYear">2026</span> Sheila Tiara Jesica Onibala. Seluruh hak cipta dilindungi.</p>
+      <p>Malalayang, Manado • Sulawesi Utara</p>
+    </div>
+  </footer>
+
+  <!-- Kotak Pesan Notifikasi (Pengganti alert()) -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 max-w-sm translate-y-4 opacity-0 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-lg sm:text-sm">
+      <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Pesan pemberitahuan</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Menampilkan pesan notifikasi singkat di pojok kanan bawah
+     * tanpa menggunakan alert() bawaan browser.
+     */
+    function showToast(message) {
+      try {
+        const toastBox = document.getElementById('toastBox');
+        const toastMessage = document.getElementById('toastMessage');
+        if (!toastBox || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toastBox.classList.remove('opacity-0', 'translate-y-4');
+        toastBox.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toastBox.classList.remove('opacity-100', 'translate-y-0');
+          toastBox.classList.add('opacity-0', 'translate-y-4');
+        }, 2800);
+      } catch (err) {
+        console.error('Gagal menampilkan notifikasi:', err);
+      }
+    }
+
+    /**
+     * Mengatur menu navigasi responsif pada perangkat mobile.
+     */
+    function initMobileMenu() {
+      try {
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        const iconOpen = document.getElementById('menuIconOpen');
+        const iconClose = document.getElementById('menuIconClose');
+        const links = document.querySelectorAll('.mobile-nav-link');
+
+        if (!btn || !menu) return;
+
+        btn.addEventListener('click', () => {
+          const isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden', !isHidden);
+          btn.setAttribute('aria-expanded', String(isHidden));
+          if (iconOpen) iconOpen.classList.toggle('hidden', isHidden);
+          if (iconClose) iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        links.forEach((link) => {
+          link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+          });
+        });
+      } catch (err) {
+        console.error('Gagal menginisialisasi menu mobile:', err);
+      }
+    }
+
+    /**
+     * Mengatur filter kategori pada bagian Organisasi & Kepanitiaan.
+     */
+    function initOrgFilter() {
+      try {
+        const buttons = document.querySelectorAll('.org-filter-btn');
+        const cards = document.querySelectorAll('.org-card');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-org-filter') || 'all';
+
+            buttons.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('bg-brand-600', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('bg-white', !active);
+              b.classList.toggle('text-slate-600', !active);
+              b.classList.toggle('border', !active);
+              b.classList.toggle('border-slate-200', !active);
+            });
+
+            cards.forEach((card) => {
+              const category = card.getAttribute('data-category');
+              const shouldShow = filter === 'all' || category === filter;
+              card.classList.toggle('hidden', !shouldShow);
+            });
+          });
+        });
+      } catch (err) {
+        console.error('Gagal memfilter organisasi:', err);
+      }
+    }
+
+    /**
+     * Mengatur pengisian/pengeditan data kontak secara interaktif.
+     */
+    function initContactEditor() {
+      try {
+        const toggleBtn = document.getElementById('toggleEditContactBtn');
+        const cancelBtn = document.getElementById('cancelEditContactBtn');
+        const form = document.getElementById('contactForm');
+
+        const inputPhone = document.getElementById('inputPhone');
+        const inputEmail = document.getElementById('inputEmail');
+        const inputInstagram = document.getElementById('inputInstagram');
+
+        const displayPhone = document.getElementById('displayPhone');
+        const displayEmail = document.getElementById('displayEmail');
+        const displayInstagram = document.getElementById('displayInstagram');
+
+        if (!toggleBtn || !cancelBtn || !form) return;
+
+        toggleBtn.addEventListener('click', () => {
+          form.classList.toggle('hidden');
+        });
+
+        cancelBtn.addEventListener('click', () => {
+          form.classList.add('hidden');
+        });
+
+        function applyFieldValue(el, rawValue, type) {
+          const val = (rawValue || '').trim();
+          if (!val) {
+            el.textContent = 'Belum diisi';
+            el.className = 'mt-1.5 text-sm font-medium italic text-slate-400 break-all';
+            return;
+          }
+
+          el.className = 'mt-1.5 text-sm font-semibold text-slate-900 break-all';
+          if (type === 'instagram') {
+            const cleanHandle = val.startsWith('@') ? val.slice(1) : val;
+            el.innerHTML = `<a href="https://instagram.com/${encodeURIComponent(cleanHandle)}" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">@${cleanHandle}</a>`;
+          } else if (type === 'email') {
+            el.innerHTML = `<a href="mailto:${encodeURIComponent(val)}" class="text-brand-600 hover:underline">${val}</a>`;
+          } else {
+            el.textContent = val;
+          }
+        }
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          applyFieldValue(displayPhone, inputPhone.value, 'phone');
+          applyFieldValue(displayEmail, inputEmail.value, 'email');
+          applyFieldValue(displayInstagram, inputInstagram.value, 'instagram');
+          form.classList.add('hidden');
+          showToast('Informasi kontak berhasil diperbarui.');
+        });
+      } catch (err) {
+        console.error('Gagal menginisialisasi editor kontak:', err);
+      }
+    }
+
+    /**
+     * Menyalin ringkasan profil ke clipboard menggunakan execCommand agar kompatibel di iframe.
+     */
+    function initCopySummary() {
+      try {
+        const copyBtn = document.getElementById('copySummaryBtn');
+        if (!copyBtn) return;
+
+        copyBtn.addEventListener('click', () => {
+          const summaryText = [
+            'Nama: Sheila Tiara Jesica Onibala',
+            'TTL: Manado, 13 September 2008',
+            'Pendidikan: S1 Manajemen, FEB Universitas Sam Ratulangi (2025–Sekarang)',
+            'Domisili: Malalayang Satu Timur, Lingkungan VI, Kec. Malalayang, Sulawesi Utara',
+            'Zodiak: Virgo',
+          ].join('\n');
+
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = summaryText;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.opacity = '0';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (copyErr) {
+            copied = false;
+          }
+          document.body.removeChild(tempTextarea);
+
+          if (copied) {
+            showToast('Ringkasan profil berhasil disalin.');
+          } else {
+            showToast('Tidak dapat menyalin otomatis di lingkungan ini.');
+          }
+        });
+      } catch (err) {
+        console.error('Gagal menyalin ringkasan:', err);
+      }
+    }
+
+    /**
+     * Memungkinkan pengguna memilih foto langsung dari perangkat apabila
+     * nama berkas relatif tidak terbaca otomatis di mode pratinjau.
+     */
+    function initPhotoUpload() {
+      try {
+        const input = document.getElementById('photoUploadInput');
+        const avatar = document.getElementById('profileAvatar');
+        if (!input || !avatar) return;
+
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            if (event.target && typeof event.target.result === 'string') {
+              avatar.src = event.target.result;
+              showToast('Foto profil berhasil diperbarui.');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      } catch (err) {
+        console.error('Gagal memuat foto dari perangkat:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileMenu();
+      initOrgFilter();
+      initContactEditor();
+      initCopySummary();
+      initPhotoUpload();
+    });
+  </script>
+</body>
+</html>
